@@ -1,0 +1,16 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# editor and OS
+.DS_Store
+Thumbs.db
+*.log
+
+# local secrets and per-machine settings (none today; keep it that way)
+.env
+.env.*
+.claude/settings.local.json
+
+# Blender autosaves
+*.blend1

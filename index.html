@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Youssef Laaryech — red team and blue team</title>
+  <meta name="description" content="Youssef Laaryech (sokalary), cybersecurity student at INPT. Red team: HackTheBox writeups from first scan to root. Blue team: ransomware detection research and a Wazuh home lab. Plus 30 security tools built from scratch and Web3 security work." />
+  <meta name="theme-color" content="#050506" />
+  <meta property="og:title" content="Youssef Laaryech — red team and blue team" />
+  <meta property="og:description" content="HackTheBox writeups from first scan to root, 30 security tools built from scratch, and the detections that would have caught them." />
+  <meta property="og:type" content="website" />
+  <!-- TODO after deploying: make og:image an absolute URL (https://your-domain/og.jpg); most link previews need one. -->
+  <meta property="og:image" content="/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The name Youssef Laaryech in two stacked words, a forged katana lying through the seam between them." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- The mark: an italic S cut clean in two (made in VectorCraft, art/vector/build.py). -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body class="is-loading">
+  <!-- WebGL stage (behind the page) and the flood transition (above it) -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <canvas id="flood" aria-hidden="true"></canvas>
+
+  <!-- First screen: load, then choose -->
+  <div id="seal" role="dialog" aria-labelledby="seal-title">
+    <p class="seal__who meta" id="seal-title">Youssef Laaryech <span>— portfolio</span></p>
+    <div class="seal__line"><span class="seal__fill"></span></div>
+    <div class="seal__ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="seal__choice">
+      <button class="seal__hold" type="button" disabled>
+        <span class="seal__hold-label">Loading <span class="seal__count">00</span></span>
+        <small>The full site, in 3D</small>
+      </button>
+      <button class="seal__term" type="button">
+        <span>Open the terminal</span>
+        <small>Everything as text, works anywhere</small>
+      </button>
+    </div>
+  </div>
+
+  <!-- Persistent bar -->
+  <header class="bar">
+    <a class="bar__mark" href="/" data-nav aria-label="sokalary, back to the index">sokalary<span class="blink">_</span></a>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="/red" data-nav data-key="red"><i class="sq sq--red" aria-hidden="true"></i>Red team</a>
+      <a href="/blue" data-nav data-key="blue"><i class="sq sq--blue" aria-hidden="true"></i>Blue team</a>
+      <a href="/days" data-nav data-key="days">30 days</a>
+      <a href="/other" data-nav data-key="other">Other work</a>
+      <a href="/about" data-nav data-key="about">About</a>
+      <a href="/contact" data-nav data-key="contact">Contact</a>
+    </nav>
+    <button class="bar__term" type="button" data-term aria-label="Open the terminal (text mode)"><span class="bar__term-l">Terminal</span><kbd>~</kbd></button>
+    <button class="bar__menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <!-- Phone menu -->
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Main">
+      <a href="/" data-nav data-key="home">Index</a>
+      <a href="/red" data-nav data-key="red">Red team</a>
+      <a href="/blue" data-nav data-key="blue">Blue team</a>
+      <a href="/days" data-nav data-key="days">30 days of cyber</a>
+      <a href="/other" data-nav data-key="other">Other work</a>
+      <a href="/about" data-nav data-key="about">About</a>
+      <a href="/contact" data-nav data-key="contact">Contact</a>
+    </nav>
+    <button class="btn" type="button" data-term>Open the terminal</button>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+  <!-- The page. Filled from src/pages.ts. -->
+  <main id="page" tabindex="-1">
+    <noscript>
+      <section class="page">
+        <h1>Youssef Laaryech</h1>
+        <p>Offensive security and detection engineering, INPT. This site needs JavaScript.</p>
+        <p><a href="https://github.com/Youssef-Laaryech">GitHub</a> · <a href="https://github.com/Youssef-Laaryech/writeups">Writeups</a> · <a href="https://www.linkedin.com/in/youssef-laaryech">LinkedIn</a></p>
+      </section>
+    </noscript>
+  </main>
+
+  <!-- 30 days: day numbers that ride on the blades -->
+  <div class="senkei__labels" aria-hidden="true"></div>
+  <div class="senkei__tip" aria-hidden="true"></div>
+
+  <!-- Terminal mode: the whole site as text -->
+  <div id="terminal" class="term" role="dialog" aria-label="Terminal" aria-hidden="true">
+    <div class="term__bar">
+      <p><span class="term__title">Terminal</span> <span class="term__sub">the whole site as text</span></p>
+      <button class="term__release" type="button">Back to the site <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="term__out" role="log" aria-live="polite" data-lenis-prevent></div>
+    <div class="term__chips" aria-label="Quick commands"></div>
+    <label class="term__line">
+      <span class="term__ps1">youssef@inpt:~$</span>
+      <input class="term__in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command" placeholder="type a command" />
+    </label>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

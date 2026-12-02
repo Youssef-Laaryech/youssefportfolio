@@ -1,0 +1,6 @@
+# keep line endings as LF in the repository and the working copy, on every OS
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ttf binary
+*.bin binary
